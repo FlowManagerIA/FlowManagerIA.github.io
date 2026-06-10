@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nos Services — NexAI Conseil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080C14;
+      --bg-2: #0E1420;
+      --bg-3: #151C2C;
+      --card: #111827;
+      --card-hover: #141e32;
+      --border: rgba(255,255,255,0.06);
+      --border-glow: rgba(0,102,255,0.3);
+      --text: #F0F4FF;
+      --muted: #7A8BA8;
+      --accent: #0066FF;
+      --accent-2: #00D4AA;
+      --accent-soft: rgba(0,102,255,0.12);
+      --accent-2-soft: rgba(0,212,170,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 68px;
+      background: rgba(8,12,20,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    .nav-cta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--accent);
+      border: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 140px 6vw 80px;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse at center top, rgba(0,102,255,0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb span { color: var(--border); }
+
+    .page-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+
+    .page-header p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── TABS ── */
+    .tabs-wrapper {
+      padding: 3rem 6vw 0;
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.25rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+    .tab-btn.active { color: var(--text); background: var(--accent-soft); border-color: var(--accent); }
+
+    /* ── SERVICES GRID ── */
+    section { padding: 60px 6vw 100px; }
+
+    .services-section { max-width: 1200px; margin: 0 auto; }
+
+    .service-category {
+      margin-bottom: 80px;
+      display: none;
+    }
+
+    .service-category.visible { display: block; }
+
+    .cat-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .cat-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: var(--accent-2-soft);
+      border: 1px solid rgba(0,212,170,0.2);
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .cat-tag.blue {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(0,102,255,0.2);
+    }
+
+    .cat-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      letter-spacing: -0.02em;
+    }
+
+    .cat-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 380px;
+      line-height: 1.65;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ── SERVICE CARD ── */
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s, background 0.25s, transform 0.2s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-glow);
+      background: var(--card-hover);
+      transform: translateY(-3px);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-card.featured {
+      border-color: rgba(0,102,255,0.3);
+      grid-column: span 2;
+    }
+
+    @media (max-width: 768px) {
+      .service-card.featured { grid-column: span 1; }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-icon {
+      width: 46px; height: 46px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .card-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); fill: none; stroke-width: 1.75;
+    }
+
+    .card-icon.green { background: var(--accent-2-soft); }
+    .card-icon.green svg { stroke: var(--accent-2); }
+
+    .card-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      border-radius: 100px;
+    }
+
+    .badge-popular {
+      color: var(--accent-2);
+      background: var(--accent-2-soft);
+      border: 1px solid rgba(0,212,170,0.25);
+    }
+
+    .badge-new {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(0,102,255,0.25);
+    }
+
+    .badge-premium {
+      color: #F59E0B;
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.2);
+    }
+
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card > p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .card-features {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.825rem;
+      color: var(--muted);
+    }
+
+    .card-feature::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      flex-shrink: 0;
+    }
+
+    .card-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 1.5rem 0;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .card-price {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-from {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .price-val {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .price-period {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .card-cta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(0,102,255,0.2);
+      padding: 0.55rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .card-cta:hover { background: rgba(0,102,255,0.2); border-color: rgba(0,102,255,0.4); }
+
+    /* ── OFFRES PACKAGÉES ── */
+    .packages-section {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 100px 6vw;
+    }
+
+    .packages-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 3.5rem;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .package-card {
+      background: var(--card);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .package-card.highlighted {
+      background: var(--bg-3);
+    }
+
+    .package-card.highlighted::after {
+      content: 'Le plus populaire';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent-2);
+      padding: 0.3rem 1rem;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .pack-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .pack-tagline {
+      font-size: 0.825rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    .pack-price {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 2.25rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .pack-price sub {
+      font-size: 1rem;
+      font-weight: 500;
+      vertical-align: baseline;
+    }
+
+    .pack-price sup {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .pack-billing {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .pack-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .pack-features {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .pack-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .pack-feat-check {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--accent-2-soft);
+      border: 1px solid rgba(0,212,170,0.25);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .pack-feat-check svg {
+      width: 9px; height: 9px;
+      stroke: var(--accent-2); fill: none; stroke-width: 2.5;
+    }
+
+    .pack-feat.included { color: var(--text); }
+
+    .pack-feat-x {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .pack-feat-x svg {
+      width: 8px; height: 8px;
+      stroke: rgba(255,255,255,0.2); fill: none; stroke-width: 2;
+    }
+
+    .pack-cta {
+      display: block;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.8rem;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .pack-cta-outline {
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .pack-cta-outline:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+    .pack-cta-filled {
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .pack-cta-filled:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── FAQ ── */
+    .faq-section { padding: 100px 6vw; }
+    .faq-inner { max-width: 760px; margin: 0 auto; }
+
+    .faq-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      list-style: none;
+      user-select: none;
+    }
+
+    .faq-q::-webkit-details-marker { display: none; }
+
+    .faq-icon {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid rgba(0,102,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+
+    .faq-icon svg {
+      width: 12px; height: 12px;
+      stroke: var(--accent); fill: none; stroke-width: 2.5;
+      transition: transform 0.3s;
+    }
+
+    details[open] .faq-icon svg { transform: rotate(45deg); }
+
+    .faq-a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-bottom: 1.25rem;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      text-align: center;
+      padding: 120px 6vw;
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      position: relative;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(0,102,255,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3.5vw, 3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .cta-section > p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      max-width: 420px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    .btn-primary {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    .btn-ghost {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+    .cta-guarantee {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .guarantee-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .guarantee-item svg {
+      width: 14px; height: 14px;
+      stroke: var(--accent-2); fill: none; stroke-width: 2;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .footer-logo span { color: var(--accent); }
+
+    .footer-links {
+      display: flex; gap: 1.5rem; list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-copy { font-size: 0.78rem; color: rgba(122,139,168,0.5); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .packages-grid { grid-template-columns: 1fr; }
+      .package-card.highlighted::after { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">Nex<span>AI</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#promesses">Approche</a></li>
+      <li><a href="index.html#processus">Méthode</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a href="index.html#contact" class="nav-cta">Audit gratuit</a>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="breadcrumb">
+      <a href="index.html">Accueil</a>
+      <span>›</span>
+      <span>Nos services</span>
+    </div>
+    <h1>Des services conçus<br>pour transformer</h1>
+    <p>Du diagnostic stratégique au déploiement d'agents IA — chaque offre est calibrée pour générer un impact mesurable.</p>
+  </header>
+
+  <!-- TABS FILTRE -->
+  <div class="tabs-wrapper">
+    <button class="tab-btn active" onclick="filterCat('all', this)">Tout voir</button>
+    <button class="tab-btn" onclick="filterCat('management', this)">Management</button>
+    <button class="tab-btn" onclick="filterCat('marketing', this)">Marketing</button>
+    <button class="tab-btn" onclick="filterCat('ia', this)">Agents IA</button>
+    <button class="tab-btn" onclick="filterCat('formation', this)">Formation</button>
+  </div>
+
+  <!-- SERVICES -->
+  <section>
+    <div class="services-section">
+
+      <!-- CATÉGORIE : MANAGEMENT -->
+      <div class="service-category visible" data-cat="management" id="cat-management">
+        <div class="cat-header">
+          <div>
+            <span class="cat-tag blue">Management</span>
+            <h2 class="cat-title">Conseil & transformation<br>organisationnelle</h2>
+          </div>
+          <p class="cat-desc">Nous diagnostiquons, restructurons et optimisons vos processus managériaux pour libérer la performance de vos équipes.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              </div>
+              <span class="card-badge badge-popular">Best-seller</span>
+            </div>
+            <h3>Audit managérial complet</h3>
+            <p>Analyse 360° de votre organisation : structure, processus décisionnels, communication interne, points de friction et opportunités cachées.</p>
+            <div class="card-features">
+              <div class="card-feature">Entretiens individuels avec les équipes clés</div>
+              <div class="card-feature">Cartographie des processus existants</div>
+              <div class="card-feature">Rapport d'audit + recommandations priorisées</div>
+              <div class="card-feature">Présentation exécutive des résultats</div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-bottom">
+              <div class="card-price">
+                <span class="price-from">À partir de</span>
+                <span class="price-val">2 500 € <span class="price-period">/ mission</span></span>
+              </div>
+              <a href="index.html#contact" class="card-cta">Demander un devis →</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+            </div>
+            <h3>Restructuration d'équipes</h3>
+            <p>Redéfinition des rôles, responsabilités et flux de travail pour maximiser la cohésion et la performance collective.</p>
+            <div class="card-features">
+              <div class="card-feature">Analyse des compétences et gaps</div>
+              <div class="card-feature">Redéfinition des fiches de poste</div>
+              <div class="card-feature">Plan de recrutement ou mobilité interne</div>
+              <div class="card-feature">Accompagnement au changement</div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-bottom">
+              <div class="card-price">
+                <span class="price-from">À partir de</span>
+                <span class="price-val">3 500 € <span class="price-period">/ mission</span></span>
+              </div>
+              <a href="index.html#contact" class="card-cta">Demander un devis →</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <span class="card-badge badge-new">Nouveau</span>
+            </div>
+            <h3>Pilotage par OKR & KPI</h3>
+            <p>Mise en place d'un système de pilotage stratégique et opérationnel avec des indicateurs connectés à vos vrais objectifs business.</p>
+            <div class="card-features">
+              <div class="card-feature">Définition des OKR trimestriels</div>
+              <div class="card-feature">Dashboard de pilotage en temps réel</div>
+              <div class="card-feature">Rituel de suivi et revues de performance</div>
+              <div class="card-feature">Formation des managers à la méthode</div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-bottom">
+              <div class="card-price">
+                <span class="price-from">À partir de</span>
+                <span class="price-val">1 800 € <span class="price-period">/ mois</span></span>
+              </div>
+              <a href="index.html#contact" class="card-cta">Demander un devis →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATÉGORIE : MARKETING -->
+      <div class="service-category visible" data-cat="marketing" id="cat-marketing">
+        <div class="cat-header">
+          <div>
+            <span class="cat-tag">Marketing</span>
+            <h2 class="cat-title">Stratégie marketing<br>& croissance</h2>
+          </div>
+          <p class="cat-desc">Des stratégies data-driven qui combinent créativité et automatisation pour générer une croissance durable et prévisible.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="card-top">
+              <div class="card-icon green">
+                <svg viewBox="0 0 24 24"><path d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <span class="card-badge badge-popular">Populaire</span>
+            </div>
+            <h3>Audit & stratégie marketing 360°</h3>
+            <p>Diagnostic complet de votre présence digitale, de vos funnels et de vos audiences pour construire une stratégie de croissance cohérente et actionnable.</p>
+            <div class="card-features">
+              <div class="card-feature">Audit SEO, réseaux sociaux & contenu</div>
+              <div class="card-feature">Analyse des personas et parcours client</div>
+              <div class="card-feature">Stratégie de contenu IA-augmentée</div>
+              <div class="card-feature">Plan d'action 90 jours avec KPI</div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-bottom">
+              <div class="card-price">
+                <span class="price-from">À partir de</span>
+                <span class="price-val">1 900 € <span class="price-period">/ mission</span></span>
+              </div>
+              <a href="index.html#contact" class="card-cta">Demander un devis →</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="card-top">
+              <div class="card-icon green">
+                <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+            </div>
+            <h3>Funnel d'acquisition automatisé</h3>
+            <p>Conception et déploiement de tunnels de vente complets, de la capture de lead à la conversion, entièrement pilotés par des automatisations IA.</p>
+            <div class="card-features">
+              <div class="card-feature">Lead magnet & landing pages optimisées</div>
+              <div class="card-feature">Séquences email/SMS automatisées</div>
+              <div class="card-feature">Lead scoring et qualification IA</div>
+              <div class="card-feature">Intégration CRM et reporting</div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-bottom">
+              <div class="card-price">
+                <span class="price-from">À partir de</span>
+                <span class="price-val">3 200 € <span class="price-period">/ projet</span></span>
+              </div>
+              <a href="index.html#contact" class="card-cta">Demander un devis →</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="card-top">
+              <div class="card-icon green">
+                <svg viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              </div>
+              <span class="card-badge badge-new">Nouveau</span>
+            </div>
+            <h3>Production de contenu IA</h3>
+            <p>Mise en place d'un système de production de contenu scalable — articles, posts, scripts vidéo — augmenté par l'IA et aligné sur votre marque.</p>
+            <div class="card-features">
+              <div class="card-feature">Stratégie éditoriale et calendrier</div>
+              <div class="card-feature">Prompts et workflows IA personnalisés</div>
+              <div class="card-feature">Process de validation et publication</div>
+              <div class="card-feature">Formation de votre équipe contenu</div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-bottom">
+              <div class="card-price">
+                <span class="price-from">À partir de</span>
+                <span class="price-val">1 400 € <span class="price-period">/ mois</span></span>
+              </div>
+              <a href="index.html#contact" class="card-cta">Demander un devis →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATÉGORIE : AGENTS IA -->
+      <div class="service-category visible" data-cat="ia" id="cat-ia">
+        <div class="cat-header">
+          <div>
+            <span class="cat-tag">Agents IA</span>
+            <h2 class="cat-title">Automatisation<br>& agents IA sur mesure</h2>
+          </div>
+          <p class="cat-desc">Des agents IA déployés dans votre environnement de travail — intégrés à vos outils, entraînés sur vos données, actifs 24h/24.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card featured">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <span class="card-badge badge-premium">Premium</span>
+            </div>
+            <h3>Agent IA opérationnel sur mesure</h3>
+            <p>Conception, développement et déploiement d'un agent IA taillé pour vos besoins spécifiques — prospection, support, analyse, reporting, coordination. L'agent apprend de vos données et s'améliore en continu.</p>
+            <div class="card-features">
+              <div class="card-feature">Cadrage et définition des cas d'usage</div>
+              <div class="card-feature">Développement et fine-tuning sur vos données</div>
+              <div class="card-feature">Intégration dans vos outils (Slack, CRM, ERP…)</div>
+              <div class="card-feature">Déploiement, tests et mise en production</div>
+              <div class="card-feature">Maintenance et évolutions continues</div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-bottom">
+              <div class="card-price">
+                <span class="price-from">À partir de</span>
+                <span class="price-val">5 000 € <span class="price-period">/ projet</span></span>
+              </div>
+              <a href="index.html#contact" class="card-cta">Discuter de mon projet →</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </div>
+              <span class="card-badge badge-popular">Populaire</span>
+            </div>
+            <h3>Automatisation de processus (RPA + IA)</h3>
+            <p>Identification et automatisation de vos processus répétitifs à forte valeur de temps — reporting, saisies, relances, synthèses.</p>
+            <div class="card-features">
+              <div class="card-feature">Mapping des processus automatisables</div>
+              <div class="card-feature">Développement des workflows IA</div>
+              <div class="card-feature">Intégration n8n / Make / Zapier</div>
+              <div class="card-feature">Documentation et prise en main équipe</div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-bottom">
+              <div class="card-price">
+                <span class="price-from">À partir de</span>
+                <span class="price-val">2 000 € <span class="price-period">/ projet</span></span>
+              </div>
+              <a href="index.html#contact" class="card-cta">Demander un devis →</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24"><path d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+            </div>
+            <h3>Assistant IA interne (RAG)</h3>
+            <p>Un chatbot IA nourri de vos documents internes — procédures, contrats, base de connaissances — accessible à toute votre équipe.</p>
+            <div class="card-features">
+              <div class="card-feature">Ingestion de vos documents internes</div>
+              <div class="card-feature">Configuration du modèle de langage local</div>
+              <div class="card-feature">Interface de chat intégrée (Slack/Web)</div>
+              <div class="card-feature">Déploiement on-premise disponible</div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-bottom">
+              <div class="card-price">
+                <span class="price-from">À partir de</span>
+                <span class="price-val">3 500 € <span class="price-period">/ projet</span></span>
+              </div>
+              <a href="index.html#contact" class="card-cta">Demander un devis →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATÉGORIE : FORMATION -->
+      <div class="service-category visible" data-cat="formation" id="cat-formation">
+        <div class="cat-header">
+          <div>
+            <span class="cat-tag blue">Formation</span>
+            <h2 class="cat-title">Montée en compétences<br>IA de vos équipes</h2>
+          </div>
+          <p class="cat-desc">Des formations concrètes, orientées pratique, pour que vos équipes maîtrisent l'IA dès le lendemain de la formation.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              </div>
+              <span class="card-badge badge-popular">Populaire</span>
+            </div>
+            <h3>Workshop IA pour managers</h3>
+            <p>Journée intensive pour donner à vos managers les clés pour piloter la transformation IA de leur équipe et utiliser les bons outils.</p>
+            <div class="card-features">
+              <div class="card-feature">Panorama des outils IA pour l'entreprise</div>
+              <div class="card-feature">Prompt engineering pratique</div>
+              <div class="card-feature">Ateliers de cas d'usage métier</div>
+              <div class="card-feature">Plan d'action individuel post-formation</div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-bottom">
+              <div class="card-price">
+                <span class="price-from">À partir de</span>
+                <span class="price-val">1 200 € <span class="price-period">/ jour</span></span>
+              </div>
+              <a href="index.html#contact" class="card-cta">Demander un devis →</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="card-top">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              </div>
+              <span class="card-badge badge-new">Nouveau</span>
+            </div>
+            <h3>Programme de transformation IA (12 semaines)</h3>
+            <p>Accompagnement complet sur 3 mois pour embarquer toute votre organisation dans la culture IA — de la direction aux opérationnels.</p>
+            <div class="card-features">
+              <div class="card-feature">Séances hebdomadaires en ligne + ateliers</div>
+              <div class="card-feature">Bibliothèque de ressources personnalisée</div>
+              <div class="card-feature">Suivi individuel des progrès</div>
+              <div class="card-feature">Certification interne à l'issue du programme</div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-bottom">
+              <div class="card-price">
+                <span class="price-from">À partir de</span>
+                <span class="price-val">4 800 € <span class="price-period">/ programme</span></span>
+              </div>
+              <a href="index.html#contact" class="card-cta">Demander un devis →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OFFRES PACKAGÉES -->
+  <section class="packages-section">
+    <div class="packages-inner">
+      <div class="section-label">Offres packagées</div>
+      <h2 class="section-title">Choisissez votre niveau<br>de transformation</h2>
+      <p class="section-sub">Des offres claires et prédictibles pour planifier votre budget et votre roadmap IA sans surprise.</p>
+
+      <div class="packages-grid">
+        <!-- STARTER -->
+        <div class="package-card">
+          <div class="pack-name">Starter</div>
+          <div class="pack-tagline">Pour démarrer sur des bases solides et mesurer votre maturité IA.</div>
+          <div class="pack-price"><sup>€</sup>3 900</div>
+          <div class="pack-billing">Mission unique · Sans engagement</div>
+          <div class="pack-divider"></div>
+          <div class="pack-features">
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Audit managérial complet
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Rapport + recommandations priorisées
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Stratégie marketing 90 jours
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              1 workshop IA (demi-journée)
+            </div>
+            <div class="pack-feat">
+              <div class="pack-feat-x"><svg viewBox="0 0 8 8"><line x1="1" y1="1" x2="7" y2="7"/><line x1="7" y1="1" x2="1" y2="7"/></svg></div>
+              Déploiement d'agents IA
+            </div>
+            <div class="pack-feat">
+              <div class="pack-feat-x"><svg viewBox="0 0 8 8"><line x1="1" y1="1" x2="7" y2="7"/><line x1="7" y1="1" x2="1" y2="7"/></svg></div>
+              Accompagnement mensuel
+            </div>
+          </div>
+          <a href="index.html#contact" class="pack-cta pack-cta-outline">Commencer →</a>
+        </div>
+
+        <!-- GROWTH (HIGHLIGHTED) -->
+        <div class="package-card highlighted">
+          <div class="pack-name">Growth</div>
+          <div class="pack-tagline">Pour transformer en profondeur et déployer vos premiers agents IA.</div>
+          <div class="pack-price"><sup>€</sup>7 500</div>
+          <div class="pack-billing">Mission 3 mois · Résultats garantis</div>
+          <div class="pack-divider"></div>
+          <div class="pack-features">
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Tout le pack Starter inclus
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Funnel d'acquisition automatisé
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              1 agent IA opérationnel déployé
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Formation équipe complète (2 jours)
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Dashboard de pilotage KPI
+            </div>
+            <div class="pack-feat">
+              <div class="pack-feat-x"><svg viewBox="0 0 8 8"><line x1="1" y1="1" x2="7" y2="7"/><line x1="7" y1="1" x2="1" y2="7"/></svg></div>
+              Accompagnement mensuel illimité
+            </div>
+          </div>
+          <a href="index.html#contact" class="pack-cta pack-cta-filled">Choisir Growth →</a>
+        </div>
+
+        <!-- ENTERPRISE -->
+        <div class="package-card">
+          <div class="pack-name">Enterprise</div>
+          <div class="pack-tagline">Pour une transformation totale et un partenariat sur le long terme.</div>
+          <div class="pack-price"><sup>€</sup>Sur mesure</div>
+          <div class="pack-billing">Accompagnement continu · Illimité</div>
+          <div class="pack-divider"></div>
+          <div class="pack-features">
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Tout le pack Growth inclus
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Agents IA multiples & avancés
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Programme formation 12 semaines
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Accompagnement mensuel dédié
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Accès prioritaire & SLA garanti
+            </div>
+            <div class="pack-feat included">
+              <div class="pack-feat-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Interlocuteur dédié senior
+            </div>
+          </div>
+          <a href="index.html#contact" class="pack-cta pack-cta-outline">Nous contacter →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="section-label" style="text-align:center;">FAQ</div>
+        <h2 class="section-title">Questions fréquentes</h2>
+      </div>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Comment se déroule un audit managérial ?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </summary>
+        <p class="faq-a">L'audit commence par un appel de cadrage pour comprendre vos enjeux. Nous menons ensuite des entretiens avec vos équipes clés, analysons vos processus et outils, puis livrons un rapport complet avec des recommandations priorisées. La durée moyenne est de 2 à 3 semaines selon la taille de votre organisation.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Quels outils IA utilisez-vous pour les agents ?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </summary>
+        <p class="faq-a">Nous travaillons avec un écosystème d'outils selon vos besoins : modèles de langage locaux ou cloud (dont Phi-3, Llama, GPT-4), plateformes d'automatisation (n8n, Make), et des frameworks d'agents comme LangChain. Nous privilégions les solutions on-premise pour les clients soucieux de la confidentialité de leurs données.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Combien de temps faut-il pour voir les premiers résultats ?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </summary>
+        <p class="faq-a">Les premières automatisations opérationnelles sont en place dans les 4 à 6 semaines. Les indicateurs de performance (gain de temps, génération de leads) sont mesurables à partir de la 8e semaine. Un impact significatif et pérenne se constate généralement entre le 2e et le 3e mois d'accompagnement.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Nos données sont-elles en sécurité ?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </summary>
+        <p class="faq-a">La confidentialité est au cœur de notre approche. Nous signons systématiquement un NDA avant tout audit. Pour les déploiements d'agents IA, nous proposons des solutions on-premise (déployées sur votre infrastructure) qui garantissent que vos données ne quittent jamais vos serveurs.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Travaillez-vous avec des PME ou uniquement des grandes entreprises ?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </summary>
+        <p class="faq-a">Nous travaillons avec des entreprises de toutes tailles, des PME de 10 personnes aux groupes de plusieurs milliers de collaborateurs. Nos offres sont adaptables — le pack Starter est idéal pour les structures agiles, tandis que le pack Enterprise est conçu pour des organisations complexes avec de multiples entités.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Y a-t-il un engagement minimal de durée ?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </summary>
+        <p class="faq-a">Les missions d'audit (pack Starter) sont sans engagement sur la durée. Les packs Growth et Enterprise incluent une période d'accompagnement de 3 mois minimum pour garantir des résultats tangibles. Au-delà, vous restez libre de continuer ou d'arrêter selon vos besoins.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="section-label" style="display:inline-block;">Passez à l'étape suivante</div>
+    <h2 style="margin-top:0.75rem;">Discutons de votre projet</h2>
+    <p>Un appel de 30 minutes suffit pour comprendre vos enjeux et vous proposer l'offre la plus adaptée.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="mailto:contact@nexai-conseil.fr" class="btn-primary">Prendre rendez-vous →</a>
+      <a href="index.html#audit" class="btn-ghost">Faire le diagnostic gratuit</a>
+    </div>
+    <div class="cta-guarantee">
+      <div class="guarantee-item">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        Sans engagement
+      </div>
+      <div class="guarantee-item">
+        <svg viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        NDA signé dès le premier appel
+      </div>
+      <div class="guarantee-item">
+        <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Réponse sous 24h
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="index.html" class="footer-logo">Nex<span>AI</span> Conseil</a>
+    <ul class="footer-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="index.html#processus">Méthode</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <span class="footer-copy">© 2025 NexAI Conseil — Tous droits réservés</span>
+  </footer>
+
+  <script>
+    function filterCat(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.service-category').forEach(cat_el => {
+        if (cat === 'all' || cat_el.dataset.cat === cat) {
+          cat_el.classList.add('visible');
+        } else {
+          cat_el.classList.remove('visible');
+        }
+      });
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.service-card, .package-card, .faq-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
